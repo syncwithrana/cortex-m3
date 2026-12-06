@@ -12,7 +12,9 @@
             "machine": "${make:QEMU_MACH}",
             "buildCommand": "make -C ${workspaceFolder}",
             "ledRegister": "${make:LED_ADDR}",
-            "disassembly": "bottom"
+            "disassembly": "bottom",
+            "memoryColumns": 4,
+            "memoryRows":20
         }
     ]
 }
