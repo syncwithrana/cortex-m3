@@ -13,7 +13,7 @@
             "buildCommand": "make -C ${workspaceFolder}",
             "ledRegister": "${make:LED_ADDR}",
             "disassembly": "bottom",
-            "memoryColumns": 4,
+            "memoryColumns": 1,
             "memoryRows":20
         }
     ]

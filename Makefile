@@ -16,7 +16,7 @@ SRCS         = startup.c $(SRC_FILES)
 OBJS         = $(patsubst %.c,$(BUILD_DIR)/%.o,$(SRCS))
 DEPS         = $(OBJS:.o=.d)
 
-all: $(TARGET) $(DUMP_FILE)
+all: $(TARGET) $(DUMP_FILE) cat
 
 $(TARGET): $(OBJS) linker.ld
 	@mkdir -p $(dir $@)
@@ -30,13 +30,22 @@ $(BUILD_DIR)/%.o: %.c
 
 disas: $(DUMP_FILE)
 
-$(DUMP_FILE):
+$(DUMP_FILE): $(TARGET)
+	@mkdir -p $(dir $@)
 	$(DUMP) -d -S -l -M force-thumb $(TARGET) > $(DUMP_FILE)
 
 run: $(TARGET)
 	$(QEMU) -M $(QEMU_MACH) -nographic -kernel $(TARGET)
 
+cat:
+	@mkdir -p $(BUILD_DIR)
+	@find . \( -path './$(BUILD_DIR)' -o -path './.git' \) -prune -o -type f \( -name '*.c' -o -name '*.h' \) -print | sort | while IFS= read -r f; do \
+		printf '// === %s ===\n' "$$f"; \
+		cat "$$f"; \
+		printf '\n'; \
+	done > $(BUILD_DIR)/all_sources.c
+
 clean:
 	rm -rf $(BUILD_DIR)
 
-.PHONY: all run clean
+.PHONY: all disas run cat clean

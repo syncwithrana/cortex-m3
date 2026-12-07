@@ -1,6 +1,10 @@
 #include <stdint.h>
+#include "helper.h"
 
 void main(void) {
-    volatile uint32_t value = 10;
-    value++;
+    calculate(10, 20, 30);
+    stack_arg();
+    factorial(4);
+    alignment_test();
+    alignment_test_2();
 }
